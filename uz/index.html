@@ -17,7 +17,8 @@
 <link rel="canonical" href="https://vm-beauty.github.io/natural-aesthetic-site/uz/">
 <link rel="alternate" hreflang="ru" href="https://vm-beauty.github.io/natural-aesthetic-site/"><link rel="alternate" hreflang="uz" href="https://vm-beauty.github.io/natural-aesthetic-site/uz/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Natural Aesthetic","url":"https://natural-aesthetic.uz","logo":"https://vm-beauty.github.io/natural-aesthetic-site/img/logo.png","brand":[{"@type":"Brand","name":"EXOREM"},{"@type":"Brand","name":"ZISHEL PN+ PROMAX"}]}</script>
-<link rel="icon" href="../img/logo.png">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -50,7 +51,12 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 header .lg img{height:48px;width:auto}
 nav{display:flex;gap:26px;font-size:14px}nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--g)}
 header .btn{min-height:40px;padding:8px 20px;font-size:14px;background:var(--g);color:#fff;border-color:var(--g)}
-@media(max-width:900px){nav{display:none}}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:18px;height:2px;background:var(--g);border-radius:2px;transition:.25s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.burger:focus-visible{outline:2px solid var(--g3);outline-offset:2px}
+@media(max-width:900px){.burger{display:flex}nav{display:none;position:absolute;left:0;right:0;top:68px;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(15,61,55,.12);flex-direction:column;gap:0;padding:8px 24px 16px}nav.open{display:flex}nav a{padding:14px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink)}nav a:first-child{border-top:0}header .wrap{position:relative}}
+@media(max-width:420px){header .btn{display:none}}
 /* hero carousel */
 .hero{position:relative;padding:0;color:#fff;background:var(--g);transition:background .4s}.hero.z{background:var(--navy)}
 .track{align-items:stretch}
@@ -179,6 +185,21 @@ header .btn{min-height:40px;padding:8px 20px;font-size:14px;background:var(--g);
 .fab svg{width:24px;height:24px}
 .lang{font-size:13px;font-weight:600;text-decoration:none;color:var(--g);border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center}
 .hdr-r{display:flex;align-items:center;gap:10px}
+/* chooser */
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.pick a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:16px 22px;background:#fff;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-size:15px;transition:.2s}
+.pick a:hover{border-color:var(--g)}
+.pick b{flex:none;font-weight:600;font-size:13px;color:#fff;background:var(--g);padding:6px 12px;border-radius:999px}
+.pick a[href="#zishel"] b{background:var(--navy)}
+@media(max-width:700px){.pick{grid-template-columns:1fr}.pick a{flex-direction:column;align-items:flex-start;gap:8px}}
+/* zishel details */
+.zgrid details{border-top:1px solid rgba(255,255,255,.14)}
+.zgrid summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:56px;font-family:var(--serif);font-size:26px}
+.zgrid summary::-webkit-details-marker{display:none}
+.zgrid summary::after{content:'+';font-family:var(--sans);font-size:24px;color:var(--gold);transition:.2s}
+.zgrid details[open] summary::after{transform:rotate(45deg)}
+.zgrid summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.consent{font-size:12.5px;color:var(--mute)}
 /* contacts */
 .ct .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .clist{display:grid;gap:10px;width:min(100%,280px);margin-inline:auto}
@@ -198,10 +219,10 @@ footer img{height:72px;width:auto}
 <header>
  <div class="wrap">
   <a class="lg" href="#top" aria-label="Natural Aesthetic"><img src="../img/logo.png" alt="Natural Aesthetic" width="61" height="48"></a>
-  <nav>
-   <a href="#about">Kompaniya haqida</a><a href="#skin">EXOREM Skin</a><a href="#hair">EXOREM Hair</a><a href="#zishel">PN+ PROMAX</a><a href="#faq">Savollar</a><a href="#contacts">Aloqa</a>
+  <nav id="mnav">
+   <a href="#about">Kompaniya haqida</a><a href="#skin">EXOREM Skin</a><a href="#hair">EXOREM Hair</a><a href="#zishel">PN+ PROMAX</a><a href="#choose">Tanlov</a><a href="#faq">Savollar</a><a href="#contacts">Aloqa</a>
   </nav>
-  <div class="hdr-r"><a class="lang" href="../" hreflang="ru" lang="ru">RU</a><a class="btn" href="#contacts">Bog‘lanish</a></div>
+  <div class="hdr-r"><a class="lang" href="../" hreflang="ru" lang="ru">RU</a><a class="btn" href="#contacts">Bog‘lanish</a><button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menyu"><span></span><span></span><span></span></button></div>
  </div>
 </header>
 
@@ -278,6 +299,23 @@ footer img{height:72px;width:auto}
    <a class="pc rv" href="#skin"><img src="../img/exorem-skin.webp" alt="EXOREM Skin flakonlari" width="1000" height="944"><div><small>Ekzosomalar · H-PDRN · kollagen · 7 peptid</small><h3 style="margin-top:8px">EXOREM Skin</h3><p>Ajinlar, pigmentatsiya, so‘lg‘in teri, yallig‘lanish, kengaygan teshiklar, chandiqlar.</p></div></a>
    <a class="pc rv" href="#hair"><img src="../img/exorem-hair.webp" alt="EXOREM Hair flakonlari" width="1000" height="944"><div><small>4X ekzosomalar · H-PDRN · kollagen · biotin</small><h3 style="margin-top:8px">EXOREM Hair</h3><p>Sochning ingichkalashishi va to‘kilishi, bosh terisining sezgirligi va zaifligi.</p></div></a>
    <a class="pc rv" href="#zishel"><img src="../img/zishel-snow.webp" alt="ZISHEL PN+ PROMAX qadoqlari" width="1000" height="1250" style="object-position:center 60%"><div><small>PN 2% · RNA · peptidlar</small><h3 style="margin-top:8px">ZISHEL PN+ PROMAX®</h3><p>Namlash, yorqinlik, elastiklik va terining genetik darajada yangilanishi.</p></div></a>
+  </div>
+ </div>
+</section>
+
+<section id="choose" style="padding-top:0">
+ <div class="wrap">
+  <div class="rv">
+   <div class="kick">Tanlov</div>
+   <h2>Qaysi preparatni tanlash kerak</h2>
+  </div>
+  <div class="pick rv">
+   <a href="#skin"><span>Ajinlar, pigmentatsiya, elastiklik yo‘qolishi</span><b>EXOREM Skin</b></a>
+   <a href="#skin"><span>Akne, yallig‘lanish, sezgir teri</span><b>EXOREM Skin</b></a>
+   <a href="#hair"><span>Sochning to‘kilishi va ingichkalashishi</span><b>EXOREM Hair</b></a>
+   <a href="#hair"><span>Sezgir, zaiflashgan bosh terisi</span><b>EXOREM Hair</b></a>
+   <a href="#zishel"><span>Xira, suvsizlangan teri, erta ajinlar</span><b>ZISHEL PN+ PROMAX</b></a>
+   <a href="#zishel"><span>Lazer va iplardan keyin tiklanish</span><b>ZISHEL PN+ PROMAX</b></a>
   </div>
  </div>
 </section>
@@ -384,19 +422,19 @@ footer img{height:72px;width:auto}
    <div class="rv"><div class="n">7</div><h3>Peptid</h3><p class="mute">Kollagen, elastin, teri zichligi va teksturasi, to‘siqni tiklash.</p></div>
   </div>
   <div class="zgrid">
-   <div class="rv"><h3>Ta’siri</h3><ul>
+   <details class="rv"><summary>Ta’siri</summary><ul>
     <li><b>Hujayralar yangilanishi.</b> <span>Chuqur regeneratsiya, kollagen va elastin sintezi.</span></li>
     <li><b>Qarishga qarshi ta’sir.</b> <span>Kamroq ajin va so‘lg‘inlik, yuqoriroq zichlik.</span></li>
     <li><b>Namlash va elastiklik.</b> <span>Mustahkamroq teri to‘sig‘i.</span></li>
     <li><b>Yorqin tekis rang.</b> <span>Kamroq qora dog‘lar va qizarishlar.</span></li>
     <li><b>Qulaylik.</b> <span>Kichik molekulalar (~7–9 kDa): yaxshiroq singish, minimal og‘riq.</span></li>
-   </ul></div>
-   <div class="rv"><h3>Protokol</h3><ul>
+   </ul></details>
+   <details class="rv"><summary>Protokol</summary><ul>
     <li><b>Regeneratsiya, 0–8 hafta.</b> <span>2 haftada bir marta, 4 muolaja; samara 2-muolajadan keyin seziladi.</span></li>
     <li><b>Barqarorlashtirish, 2–4 oy.</b> <span>Oyiga bir marta, 2–3 muolaja.</span></li>
     <li><b>Saqlab turish, 3–6 oy.</b> <span>Teri holatiga qarab 3–6 oyda bir marta.</span></li>
     <li><b>Kimga mos.</b> <span>Xira, suvsizlangan, yoshga bog‘liq teri; erta ajinlar; lazer va iplardan keyin tiklanish.</span></li>
-   </ul></div>
+   </ul></details>
   </div>
   <div class="zstats rv">
    <div><b>42+</b><span>hamkor davlat</span></div>
@@ -470,6 +508,7 @@ footer img{height:72px;width:auto}
    <label>Preparat<select id="f-product" name="product"><option>EXOREM Skin</option><option>EXOREM Hair</option><option>ZISHEL PN+ PROMAX</option><option>Maslahat kerak</option></select></label>
    <label>Izoh<textarea id="f-msg" name="message" rows="3" maxlength="1000"></textarea></label>
    <button type="submit">Ariza yuborish</button>
+   <div class="consent">Ariza yuborish orqali siz bilan bog‘lanish uchun shaxsiy ma’lumotlaringiz qayta ishlanishiga rozilik bildirasiz.</div>
    <div class="note" id="f-note">Ariza Telegram yoki WhatsApp’da ochiladi, «Yuborish» tugmasini bosish qoladi.</div>
   </form>
  </div>
@@ -488,6 +527,12 @@ footer img{height:72px;width:auto}
 
 <script src="../config.js"></script>
 <script>
+{
+const bg=document.querySelector('.burger'),nv=document.getElementById('mnav');
+bg.addEventListener('click',()=>{const o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+nv.addEventListener('click',e=>{if(e.target.closest('a')){nv.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nv.classList.contains('open')){nv.classList.remove('open');bg.setAttribute('aria-expanded',false);bg.focus()}});
+}
 {
 const C=CONTACT,q=s=>document.querySelector(s);
 const lk=(k,h)=>{const a=q('[data-c='+k+']');if(h){a.href=h}else{a.removeAttribute('target');a.addEventListener('click',e=>e.preventDefault())}return a};

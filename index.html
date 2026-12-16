@@ -18,7 +18,8 @@
 <link rel="canonical" href="https://vm-beauty.github.io/natural-aesthetic-site/">
 <link rel="alternate" hreflang="ru" href="https://vm-beauty.github.io/natural-aesthetic-site/"><link rel="alternate" hreflang="uz" href="https://vm-beauty.github.io/natural-aesthetic-site/uz/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Natural Aesthetic","url":"https://natural-aesthetic.uz","logo":"https://vm-beauty.github.io/natural-aesthetic-site/img/logo.png","brand":[{"@type":"Brand","name":"EXOREM"},{"@type":"Brand","name":"ZISHEL PN+ PROMAX"}]}</script>
-<link rel="icon" href="img/logo.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -51,7 +52,12 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 header .lg img{height:48px;width:auto}
 nav{display:flex;gap:26px;font-size:14px}nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--g)}
 header .btn{min-height:40px;padding:8px 20px;font-size:14px;background:var(--g);color:#fff;border-color:var(--g)}
-@media(max-width:900px){nav{display:none}}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:18px;height:2px;background:var(--g);border-radius:2px;transition:.25s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.burger:focus-visible{outline:2px solid var(--g3);outline-offset:2px}
+@media(max-width:900px){.burger{display:flex}nav{display:none;position:absolute;left:0;right:0;top:68px;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(15,61,55,.12);flex-direction:column;gap:0;padding:8px 24px 16px}nav.open{display:flex}nav a{padding:14px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink)}nav a:first-child{border-top:0}header .wrap{position:relative}}
+@media(max-width:420px){header .btn{display:none}}
 /* hero carousel */
 .hero{position:relative;padding:0;color:#fff;background:var(--g);transition:background .4s}.hero.z{background:var(--navy)}
 .track{align-items:stretch}
@@ -180,6 +186,21 @@ header .btn{min-height:40px;padding:8px 20px;font-size:14px;background:var(--g);
 .fab svg{width:24px;height:24px}
 .lang{font-size:13px;font-weight:600;text-decoration:none;color:var(--g);border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center}
 .hdr-r{display:flex;align-items:center;gap:10px}
+/* chooser */
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.pick a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:16px 22px;background:#fff;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-size:15px;transition:.2s}
+.pick a:hover{border-color:var(--g)}
+.pick b{flex:none;font-weight:600;font-size:13px;color:#fff;background:var(--g);padding:6px 12px;border-radius:999px}
+.pick a[href="#zishel"] b{background:var(--navy)}
+@media(max-width:700px){.pick{grid-template-columns:1fr}.pick a{flex-direction:column;align-items:flex-start;gap:8px}}
+/* zishel details */
+.zgrid details{border-top:1px solid rgba(255,255,255,.14)}
+.zgrid summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:56px;font-family:var(--serif);font-size:26px}
+.zgrid summary::-webkit-details-marker{display:none}
+.zgrid summary::after{content:'+';font-family:var(--sans);font-size:24px;color:var(--gold);transition:.2s}
+.zgrid details[open] summary::after{transform:rotate(45deg)}
+.zgrid summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.consent{font-size:12.5px;color:var(--mute)}
 /* contacts */
 .ct .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .clist{display:grid;gap:10px;width:min(100%,280px);margin-inline:auto}
@@ -199,10 +220,10 @@ footer img{height:72px;width:auto}
 <header>
  <div class="wrap">
   <a class="lg" href="#top" aria-label="Natural Aesthetic"><img src="img/logo.png" alt="Natural Aesthetic" width="61" height="48"></a>
-  <nav>
-   <a href="#about">О компании</a><a href="#skin">EXOREM Skin</a><a href="#hair">EXOREM Hair</a><a href="#zishel">PN+ PROMAX</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
+  <nav id="mnav">
+   <a href="#about">О компании</a><a href="#skin">EXOREM Skin</a><a href="#hair">EXOREM Hair</a><a href="#zishel">PN+ PROMAX</a><a href="#choose">Подбор</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
   </nav>
-  <div class="hdr-r"><a class="lang" href="uz/" hreflang="uz" lang="uz">UZ</a><a class="btn" href="#contacts">Связаться</a></div>
+  <div class="hdr-r"><a class="lang" href="uz/" hreflang="uz" lang="uz">UZ</a><a class="btn" href="#contacts">Связаться</a><button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Меню"><span></span><span></span><span></span></button></div>
  </div>
 </header>
 
@@ -279,6 +300,23 @@ footer img{height:72px;width:auto}
    <a class="pc rv" href="#skin"><img src="img/exorem-skin.webp" alt="Флаконы EXOREM Skin" width="1000" height="944"><div><small>Экзосомы · H-PDRN · коллаген · 7 пептидов</small><h3 style="margin-top:8px">EXOREM Skin</h3><p>Морщины, пигментация, дряблая кожа, воспаления, расширенные поры, рубцы.</p></div></a>
    <a class="pc rv" href="#hair"><img src="img/exorem-hair.webp" alt="Флаконы EXOREM Hair" width="1000" height="944"><div><small>4X экзосомы · H-PDRN · коллаген · биотин</small><h3 style="margin-top:8px">EXOREM Hair</h3><p>Истончение, выпадение волос, чувствительность и ослабленность кожи головы.</p></div></a>
    <a class="pc rv" href="#zishel"><img src="img/zishel-snow.webp" alt="Упаковки ZISHEL PN+ PROMAX" width="1000" height="1250" style="object-position:center 60%"><div><small>PN 2% · RNA · пептиды</small><h3 style="margin-top:8px">ZISHEL PN+ PROMAX®</h3><p>Увлажнение, сияние, упругость и обновление кожи на генетическом уровне.</p></div></a>
+  </div>
+ </div>
+</section>
+
+<section id="choose" style="padding-top:0">
+ <div class="wrap">
+  <div class="rv">
+   <div class="kick">Подбор</div>
+   <h2>Какой препарат выбрать</h2>
+  </div>
+  <div class="pick rv">
+   <a href="#skin"><span>Морщины, пигментация, потеря упругости</span><b>EXOREM Skin</b></a>
+   <a href="#skin"><span>Акне, воспаления, чувствительная кожа</span><b>EXOREM Skin</b></a>
+   <a href="#hair"><span>Выпадение и истончение волос</span><b>EXOREM Hair</b></a>
+   <a href="#hair"><span>Чувствительная, ослабленная кожа головы</span><b>EXOREM Hair</b></a>
+   <a href="#zishel"><span>Тусклая, обезвоженная кожа, ранние морщины</span><b>ZISHEL PN+ PROMAX</b></a>
+   <a href="#zishel"><span>Восстановление после лазера и нитей</span><b>ZISHEL PN+ PROMAX</b></a>
   </div>
  </div>
 </section>
@@ -385,19 +423,19 @@ footer img{height:72px;width:auto}
    <div class="rv"><div class="n">7</div><h3>Пептидов</h3><p class="mute">Коллаген, эластин, плотность и текстура кожи, восстановление барьера.</p></div>
   </div>
   <div class="zgrid">
-   <div class="rv"><h3>Эффекты</h3><ul>
+   <details class="rv"><summary>Эффекты</summary><ul>
     <li><b>Обновление клеток.</b> <span>Глубокая регенерация, синтез коллагена и эластина.</span></li>
     <li><b>Антивозрастное действие.</b> <span>Меньше морщин и дряблости, выше плотность.</span></li>
     <li><b>Увлажнение и эластичность.</b> <span>Крепче барьер кожи.</span></li>
     <li><b>Сияющий ровный тон.</b> <span>Меньше тёмных пятен и покраснений.</span></li>
     <li><b>Комфорт.</b> <span>Малые молекулы (~7–9 кДа): лучшее проникновение, минимум боли.</span></li>
-   </ul></div>
-   <div class="rv"><h3>Протокол</h3><ul>
+   </ul></details>
+   <details class="rv"><summary>Протокол</summary><ul>
     <li><b>Регенерация, 0–8 недель.</b> <span>Раз в 2 недели, 4 процедуры; эффект заметен после 2-й.</span></li>
     <li><b>Стабилизация, 2–4 месяца.</b> <span>Раз в месяц, 2–3 процедуры.</span></li>
     <li><b>Поддержание, 3–6 месяцев.</b> <span>Раз в 3–6 месяцев по состоянию кожи.</span></li>
     <li><b>Кому подходит.</b> <span>Тусклая, обезвоженная, возрастная кожа; ранние морщины; восстановление после лазера и нитей.</span></li>
-   </ul></div>
+   </ul></details>
   </div>
   <div class="zstats rv">
    <div><b>42+</b><span>стран-партнёров</span></div>
@@ -471,6 +509,7 @@ footer img{height:72px;width:auto}
    <label>Препарат<select id="f-product" name="product"><option>EXOREM Skin</option><option>EXOREM Hair</option><option>ZISHEL PN+ PROMAX</option><option>Нужна консультация</option></select></label>
    <label>Комментарий<textarea id="f-msg" name="message" rows="3" maxlength="1000"></textarea></label>
    <button type="submit">Отправить заявку</button>
+   <div class="consent">Отправляя заявку, вы соглашаетесь на обработку персональных данных для связи с вами.</div>
    <div class="note" id="f-note">Заявка откроется в Telegram или WhatsApp, останется нажать «Отправить».</div>
   </form>
  </div>
@@ -489,6 +528,12 @@ footer img{height:72px;width:auto}
 
 <script src="config.js"></script>
 <script>
+{
+const bg=document.querySelector('.burger'),nv=document.getElementById('mnav');
+bg.addEventListener('click',()=>{const o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+nv.addEventListener('click',e=>{if(e.target.closest('a')){nv.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nv.classList.contains('open')){nv.classList.remove('open');bg.setAttribute('aria-expanded',false);bg.focus()}});
+}
 {
 const C=CONTACT,q=s=>document.querySelector(s);
 const lk=(k,h)=>{const a=q('[data-c='+k+']');if(h){a.href=h}else{a.removeAttribute('target');a.addEventListener('click',e=>e.preventDefault())}return a};
