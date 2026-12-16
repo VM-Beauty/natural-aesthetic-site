@@ -456,9 +456,9 @@ footer img{height:72px;width:auto}
     <p class="lead">Расскажем о составе и протоколах, поможем подобрать препарат и оформить поставку.</p>
    </div>
    <div class="clist rv">
-    <a href="#" data-c="ig" target="_blank" rel="noopener"><span>Instagram</span><small>Перейти</small></a>
-    <a href="#" data-c="tg" target="_blank" rel="noopener"><span data-v="tg">Telegram</span><small>Написать</small></a>
-    <a href="#" data-c="tel"><span data-v="phone">Номер телефона</span><small>Позвонить</small></a>
+    <a href="#" data-c="ig" target="_blank" rel="noopener"><span>Instagram</span></a>
+    <a href="#" data-c="tg" target="_blank" rel="noopener"><span data-v="tg">Telegram</span></a>
+    <a href="#" data-c="tel"><span data-v="phone">Номер телефона</span></a>
    </div>
   </div>
   <form class="lf rv" id="lead" novalidate>
@@ -494,7 +494,7 @@ const C=CONTACT,q=s=>document.querySelector(s);
 const lk=(k,h)=>{const a=q('[data-c='+k+']');if(h){a.href=h}else{a.removeAttribute('target');a.addEventListener('click',e=>e.preventDefault())}return a};
 lk('ig',C.ig||'');
 if(C.phone){lk('tel','tel:'+C.phone.replace(/[^+\d]/g,'')).querySelector('span').textContent=C.phone}else lk('tel','');
-if(C.tg){lk('tg','https://t.me/'+C.tg).querySelector('span').textContent='@'+C.tg;const f=q('#fab');f.href='https://t.me/'+C.tg;f.hidden=false}else lk('tg','');
+if(C.tg){lk('tg','https://t.me/'+C.tg);const f=q('#fab');f.href='https://t.me/'+C.tg;f.hidden=false}else lk('tg','');
 q('#lead').addEventListener('submit',e=>{e.preventDefault();const v=id=>q('#'+id).value.trim(),n=q('#f-note');
  if(!v('f-name')||v('f-phone').replace(/\D/g,'').length<7){n.className='note';n.textContent=document.documentElement.lang==='uz'?'Ism va telefon raqamini kiriting.':'Укажите имя и телефон.';return}
  const uz=document.documentElement.lang==='uz';
