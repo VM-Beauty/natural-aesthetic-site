@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Natural Aesthetic · регенеративная эстетика</title>
-<meta name="claude:search" content="Сайт компании Natural Aesthetic: бустеры EXOREM Skin и EXOREM Hair на основе экзосом и PDRN, полинуклеотидный препарат ZISHEL PN+ PROMAX. Тёмно-зелёный фирменный стиль с логотипом, фото флаконов, составом, протоколами и контактами. Одностраничный лендинг бренда косметологии.">
+<meta name="claude:search" content="Сайт компании Natural Aesthetic: бустеры EXOREM Skin и EXOREM Hair на основе экзосом и PDRN, полинуклеотидный препарат ZISHEL PN+ PROMAX. Тёмно-зелёный фирменный стиль с логотипом, фото флаконов, составом, протоколами и контактами. Первый экран — карусель из трёх препаратов. Одностраничный лендинг бренда косметологии.">
 <meta name="description" content="Natural Aesthetic — препараты регенеративной эстетики для специалистов: EXOREM Skin, EXOREM Hair и ZISHEL PN+ PROMAX. Экзосомы, H-PDRN, коллаген, пептиды и полинуклеотиды.">
 <meta property="og:title" content="Natural Aesthetic · регенеративная эстетика">
 <meta property="og:description" content="EXOREM Skin, EXOREM Hair и ZISHEL PN+ PROMAX: экзосомы, PDRN и полинуклеотиды для специалистов.">
@@ -42,16 +42,36 @@ header .lg img{height:48px;width:auto}
 nav{display:flex;gap:26px;font-size:14px}nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--g)}
 header .btn{min-height:40px;padding:8px 20px;font-size:14px;background:var(--g);color:#fff;border-color:var(--g)}
 @media(max-width:900px){nav{display:none}}
-/* hero */
-.hero{padding:clamp(56px,8vw,96px) 0;background:var(--g) radial-gradient(1000px 500px at 80% 0%,#1d5f55 0%,transparent 70%);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.hero .lead{color:#bcd3cd;margin-top:22px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.hero .vid{border-radius:20px;overflow:hidden;aspect-ratio:640/416;box-shadow:0 30px 80px rgba(0,0,0,.35)}
-.hero .vid video{width:100%;height:100%;object-fit:cover}
-.hero .brands{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.hero .brands span{font-size:13px;padding:6px 14px;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#d7e6e2}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:36px}}
+/* hero carousel */
+.hero{position:relative;padding:0;color:#fff;background:var(--g);transition:background .4s}.hero.z{background:var(--navy)}
+.track{align-items:stretch}
+.track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;padding:clamp(56px,7vw,88px) 0 clamp(96px,9vw,120px)}
+.slide.s1,.slide.s2{background:var(--g) radial-gradient(1000px 500px at 80% 0%,#1d5f55 0%,transparent 70%)}
+.slide.s3{background:var(--navy) radial-gradient(1000px 500px at 80% 0%,#25307a 0%,transparent 70%)}
+.slide .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.slide .kick{color:#8fd1c1}.slide.s3 .kick{color:var(--gold)}
+.slide h1{margin-top:14px;font-size:clamp(42px,6vw,76px)}
+.slide .sub{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,28px);color:#d7e6e2;margin-top:10px;line-height:1.2}
+.slide .lead{color:#bcd3cd;margin-top:18px}.slide.s3 .lead{color:#c3c8e0}
+.slide .brands{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.slide .brands span{font-size:13px;padding:6px 14px;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#e3ece9}
+.slide .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.slide.s3 .btn.p{color:var(--navy)}
+.slide .media{border-radius:20px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.slide .media video,.slide .media img{width:100%;height:100%;object-fit:cover}
+.hnav{position:absolute;left:0;right:0;bottom:clamp(28px,3vw,40px)}
+.hnav .wrap{display:flex;align-items:center;gap:14px}
+.dots{display:flex;gap:8px;flex:1}
+.dots button{height:44px;min-width:44px;padding:0 4px;background:none;border:0;cursor:pointer;display:flex;align-items:center}
+.dots button::before{content:'';display:block;width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.3);transition:.3s}
+.dots button{width:72px}
+.dots button[aria-current=true]::before{background:#fff}
+.arr{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.arr:hover{background:rgba(255,255,255,.12)}
+.dots button:focus-visible,.arr:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:900px){.slide .wrap{grid-template-columns:1fr;gap:32px}.slide .media{order:-1;aspect-ratio:16/10}.dots button{width:48px}}
 /* about */
 .about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
 .about .lgbig{max-width:340px;margin:0 auto}
@@ -150,22 +170,53 @@ footer img{height:72px;width:auto}
 
 <main id="top">
 
-<section class="hero">
- <div class="wrap">
-  <div class="rv">
-   <div class="kick" style="color:#8fd1c1">Natural Aesthetic</div>
-   <h1 style="margin-top:14px">Регенеративная эстетика нового поколения</h1>
-   <p class="lead">Препараты на основе экзосом, PDRN и полинуклеотидов для специалистов эстетической медицины: омоложение кожи, восстановление и здоровый рост волос.</p>
-   <div class="brands"><span>EXOREM Skin</span><span>EXOREM Hair</span><span>ZISHEL PN+ PROMAX®</span></div>
-   <div class="cta">
-    <a class="btn p" href="#products">Наши препараты</a>
-    <a class="btn o" href="#contacts">Связаться с нами</a>
+<section class="hero" aria-roledescription="carousel" aria-label="Препараты Natural Aesthetic">
+ <div class="track" id="track">
+  <div class="slide s1" id="sl-skin" aria-roledescription="slide" aria-label="1 из 3">
+   <div class="wrap">
+    <div>
+     <div class="kick">Natural Aesthetic · регенеративная эстетика нового поколения</div>
+     <h1>EXOREM Skin</h1>
+     <div class="sub">От восстановления клеток к видимому сиянию</div>
+     <p class="lead">Бустер для кожи 5-го поколения: 5 млрд тройных экзосом, H-PDRN 100 000 ppm, коллаген и 7 пептидов. Морщины, пигментация, дряблость, воспаления, поры и рубцы.</p>
+     <div class="brands"><span>3X экзосомы</span><span>H-PDRN</span><span>Коллаген</span><span>7 пептидов</span></div>
+     <div class="cta"><a class="btn p" href="#skin">Подробнее</a><a class="btn o" href="#contacts">Заказать</a></div>
+    </div>
+    <div class="media"><video src="img/exorem.mp4" poster="img/exorem-poster.jpg" autoplay muted loop playsinline aria-label="Флаконы и упаковки EXOREM Skin"></video></div>
    </div>
   </div>
-  <div class="vid rv">
-   <video src="img/exorem.mp4" poster="img/exorem-poster.jpg" autoplay muted loop playsinline aria-label="Флаконы и упаковки EXOREM"></video>
+  <div class="slide s2" id="sl-hair" aria-roledescription="slide" aria-label="2 из 3">
+   <div class="wrap">
+    <div>
+     <div class="kick">Natural Aesthetic · регенеративная эстетика нового поколения</div>
+     <h1>EXOREM Hair</h1>
+     <div class="sub">От активации фолликулов к здоровым, густым волосам</div>
+     <p class="lead">Бустер для роста волос: 10 млрд 4X экзосом, H-PDRN 150 000 ppm, коллаген, биотин и 8 пептидов. Истончение и выпадение волос, чувствительная кожа головы.</p>
+     <div class="brands"><span>4X экзосомы</span><span>H-PDRN</span><span>Коллаген</span><span>Биотин</span></div>
+     <div class="cta"><a class="btn p" href="#hair">Подробнее</a><a class="btn o" href="#contacts">Заказать</a></div>
+    </div>
+    <div class="media"><img src="img/exorem-hair.jpg" alt="Флаконы EXOREM Hair" width="1000" height="944"></div>
+   </div>
+  </div>
+  <div class="slide s3" id="sl-zishel" aria-roledescription="slide" aria-label="3 из 3">
+   <div class="wrap">
+    <div>
+     <div class="kick">Natural Aesthetic · регенеративная эстетика нового поколения</div>
+     <h1>ZISHEL PN+ PROMAX®</h1>
+     <div class="sub">От генетического кода до структуры коллагена</div>
+     <p class="lead">Полинуклеотиды PN 2%, РНК-экзосомы и 7 пептидов с гиалуроновой кислотой. Технология DNA + RNA DuoBalance™: увлажнение, сияние и обновление кожи.</p>
+     <div class="brands"><span>PN 2%</span><span>RNA-экзосомы</span><span>7 пептидов</span></div>
+     <div class="cta"><a class="btn p" href="#zishel">Подробнее</a><a class="btn o" href="#contacts">Заказать</a></div>
+    </div>
+    <div class="media"><img src="img/zishel-snow.jpg" alt="Упаковки ZISHEL PN+ PROMAX на снегу" width="1000" height="1250" style="object-position:center 62%"></div>
+   </div>
   </div>
  </div>
+ <div class="hnav"><div class="wrap">
+  <div class="dots" id="dots"><button type="button" aria-label="EXOREM Skin" aria-current="true"></button><button type="button" aria-label="EXOREM Hair" aria-current="false"></button><button type="button" aria-label="ZISHEL PN+ PROMAX" aria-current="false"></button></div>
+  <button class="arr" type="button" id="prev" aria-label="Предыдущий слайд">←</button>
+  <button class="arr" type="button" id="next" aria-label="Следующий слайд">→</button>
+ </div></div>
 </section>
 
 <section class="about" id="about">
@@ -361,6 +412,23 @@ footer img{height:72px;width:auto}
 document.getElementById('y').textContent=new Date().getFullYear();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const tr=document.getElementById('track'),sl=[...tr.children],db=[...document.querySelectorAll('#dots button')];
+let cur=0,timer=null;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const go=i=>{cur=(i+sl.length)%sl.length;tr.scrollTo({left:sl[cur].offsetLeft,behavior:rm?'auto':'smooth'})};
+const mark=()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==cur)cur=i;db.forEach((b,k)=>b.setAttribute('aria-current',k===cur));document.querySelector('.hero').classList.toggle('z',cur===2)};
+let st;tr.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(mark,60)},{passive:true});
+db.forEach((b,k)=>b.addEventListener('click',()=>{go(k);restart()}));
+document.getElementById('prev').addEventListener('click',()=>{go(cur-1);restart()});
+document.getElementById('next').addEventListener('click',()=>{go(cur+1);restart()});
+document.querySelector('.hero').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);restart()}if(e.key==='ArrowLeft'){go(cur-1);restart()}});
+const stop=()=>{clearInterval(timer);timer=null};
+const restart=()=>{stop();if(!rm)timer=setInterval(()=>go(cur+1),7000)};
+const hero=document.querySelector('.hero');
+hero.addEventListener('mouseenter',stop);hero.addEventListener('mouseleave',restart);
+hero.addEventListener('focusin',stop);tr.addEventListener('touchstart',stop,{passive:true});
+document.addEventListener('visibilitychange',()=>document.hidden?stop():restart());
+restart();
+
 }
 </script>
 </body>
