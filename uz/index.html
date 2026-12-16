@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#0f3d37">
 <link rel="canonical" href="https://vm-beauty.github.io/natural-aesthetic-site/uz/">
 <link rel="alternate" hreflang="ru" href="https://vm-beauty.github.io/natural-aesthetic-site/"><link rel="alternate" hreflang="uz" href="https://vm-beauty.github.io/natural-aesthetic-site/uz/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Natural Aesthetic","url":"https://natural-aesthetic.uz","logo":"https://vm-beauty.github.io/natural-aesthetic-site/img/logo.png","sameAs":["https://instagram.com/natural.aesthetic.uz"],"brand":[{"@type":"Brand","name":"EXOREM"},{"@type":"Brand","name":"ZISHEL PN+ PROMAX"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Natural Aesthetic","url":"https://natural-aesthetic.uz","logo":"https://vm-beauty.github.io/natural-aesthetic-site/img/logo.png","brand":[{"@type":"Brand","name":"EXOREM"},{"@type":"Brand","name":"ZISHEL PN+ PROMAX"}]}</script>
 <link rel="icon" href="../img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -445,7 +445,7 @@ footer img{height:72px;width:auto}
    <details><summary>Boshqa muolajalar bilan birga qo‘llash mumkinmi?</summary><p>ZISHEL PN+ PROMAX lazer va iplardan keyin tiklanish uchun mos hamda iplar, lazerlar va fillerlar samarasini kuchaytiradi. Aniq bemor uchun birlashtirish sxemasini mutaxassis belgilaydi.</p></details>
    <details><summary>ZISHEL PN+ PROMAX’dan keyin tiklanish qanday o‘tadi?</summary><p>Shish, qizarish va ko‘karishlar odatda 24–72 soatda o‘tadi. 3–7 kun spirtli ichimlik, sauna va og‘ir jismoniy yuklamalarsiz; namlovchi krem va har kuni SPF; tiklanish davrida piling va skrablarsiz.</p></details>
    <details><summary>Muolajalarni kim o‘tkazishi mumkin?</summary><p>Faqat sertifikatlangan estetik tibbiyot mutaxassislari. Muolajadan oldin mutaxassis maslahati zarur.</p></details>
-   <details><summary>Preparatlarga qanday buyurtma berish mumkin?</summary><p>Quyidagi shaklda ariza qoldiring yoki bizga Instagram’da yozing. Javob beramiz, shartlar haqida so‘zlab beramiz va yetkazib berishni rasmiylashtiramiz.</p></details>
+   <details><summary>Preparatlarga qanday buyurtma berish mumkin?</summary><p>Quyidagi shaklda ariza qoldiring yoki bizga Instagram yoki Telegram’da yozing. Javob beramiz, shartlar haqida so‘zlab beramiz va yetkazib berishni rasmiylashtiramiz.</p></details>
   </div>
  </div>
 </section>
@@ -459,10 +459,9 @@ footer img{height:72px;width:auto}
     <p class="lead">Tarkibi va protokollar haqida so‘zlab beramiz, preparat tanlash va yetkazib berishni rasmiylashtirishda yordam beramiz.</p>
    </div>
    <div class="clist rv">
-    <a href="#" data-c="tel" hidden><span data-v="phone"></span><small>Qo‘ng‘iroq qilish</small></a>
-    <a href="#" data-c="tg" target="_blank" rel="noopener" hidden><span data-v="tg"></span><small>Telegram</small></a>
-    <a href="https://instagram.com/natural.aesthetic.uz" target="_blank" rel="noopener"><span>@natural.aesthetic.uz</span><small>Instagram</small></a>
-    <a href="https://natural-aesthetic.uz" target="_blank" rel="noopener"><span>natural-aesthetic.uz</span><small>Sayt</small></a>
+    <a href="#" data-c="ig" target="_blank" rel="noopener"><span>Instagram</span><small>O‘tish</small></a>
+    <a href="#" data-c="tg" target="_blank" rel="noopener"><span data-v="tg">Telegram</span><small>Yozish</small></a>
+    <a href="#" data-c="tel"><span data-v="phone">Telefon raqami</span><small>Qo‘ng‘iroq qilish</small></a>
    </div>
   </div>
   <form class="lf rv" id="lead" novalidate>
@@ -495,15 +494,17 @@ footer img{height:72px;width:auto}
 <script>
 {
 const C=CONTACT,q=s=>document.querySelector(s);
-if(C.phone){const a=q('[data-c=tel]');a.href='tel:'+C.phone.replace(/[^+\d]/g,'');a.querySelector('span').textContent=C.phone;a.hidden=false}
-if(C.tg){const a=q('[data-c=tg]');a.href='https://t.me/'+C.tg;a.querySelector('span').textContent='@'+C.tg;a.hidden=false;const f=q('#fab');f.href='https://t.me/'+C.tg;f.hidden=false}
+const lk=(k,h)=>{const a=q('[data-c='+k+']');if(h){a.href=h}else{a.removeAttribute('target');a.addEventListener('click',e=>e.preventDefault())}return a};
+lk('ig',C.ig||'');
+if(C.phone){lk('tel','tel:'+C.phone.replace(/[^+\d]/g,'')).querySelector('span').textContent=C.phone}else lk('tel','');
+if(C.tg){lk('tg','https://t.me/'+C.tg).querySelector('span').textContent='@'+C.tg;const f=q('#fab');f.href='https://t.me/'+C.tg;f.hidden=false}else lk('tg','');
 q('#lead').addEventListener('submit',e=>{e.preventDefault();const v=id=>q('#'+id).value.trim(),n=q('#f-note');
  if(!v('f-name')||v('f-phone').replace(/\D/g,'').length<7){n.className='note';n.textContent=document.documentElement.lang==='uz'?'Ism va telefon raqamini kiriting.':'Укажите имя и телефон.';return}
  const uz=document.documentElement.lang==='uz';
  const t=(uz?'Saytdan ariza (Natural Aesthetic)':'Заявка с сайта Natural Aesthetic')+'\n'+(uz?'Ism: ':'Имя: ')+v('f-name')+'\n'+(uz?'Telefon: ':'Телефон: ')+v('f-phone')+(v('f-clinic')?'\n'+(uz?'Klinika: ':'Клиника: ')+v('f-clinic'):'')+'\n'+(uz?'Preparat: ':'Препарат: ')+v('f-product')+(v('f-msg')?'\n'+v('f-msg'):'');
- const u=C.tg?'https://t.me/'+C.tg+'?text='+encodeURIComponent(t):C.wa?'https://wa.me/'+C.wa+'?text='+encodeURIComponent(t):'https://instagram.com/natural.aesthetic.uz';
+ const u=C.tg?'https://t.me/'+C.tg+'?text='+encodeURIComponent(t):C.wa?'https://wa.me/'+C.wa+'?text='+encodeURIComponent(t):C.ig||'';
  if(!C.tg&&!C.wa)navigator.clipboard?.writeText(t).catch(()=>{});
- window.open(u,'_blank','noopener');n.className='ok';n.textContent=C.tg||C.wa?(uz?'Rahmat! Messenjerda «Yuborish» tugmasini bosing.':'Спасибо! Нажмите «Отправить» в открывшемся мессенджере.'):(uz?'Matn nusxalandi: uni Instagram’da bizga yuboring.':'Текст заявки скопирован: отправьте его нам в Instagram.');e.target.reset()});
+ if(u)window.open(u,'_blank','noopener');n.className='ok';n.textContent=C.tg||C.wa?(uz?'Rahmat! Messenjerda «Yuborish» tugmasini bosing.':'Спасибо! Нажмите «Отправить» в открывшемся мессенджере.'):(uz?'Matn nusxalandi: uni Instagram’da bizga yuboring.':'Текст заявки скопирован: отправьте его нам в Instagram.');e.target.reset()});
 if(METRIKA_ID){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(+METRIKA_ID,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true})}
 }
 {
